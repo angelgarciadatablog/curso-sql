@@ -7,7 +7,7 @@ Servido en <https://www.angelgarciadatablog.com/curso-sql/> (GitHub Pages, proje
 
 La fuente de verdad es el vault, **no este repo**:
 
-    ~/infinity-memory/vault/asesorias-material/sql/
+    ~/infinity-memory/vault/cursos/curso-sql/
       00-index.md              ← ruta del curso: bloques, orden, descripciones
       <NN-bloque>/<slug>.md    ← un tema por archivo
       plan/                    ← documentos internos, NUNCA se publican
