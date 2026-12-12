@@ -179,9 +179,19 @@ def enlazar_slugs(html, slug_actual):
         return f'<span class="xref-pend" title="Aún no publicado">{s}</span>'
     return re.sub(r"<code>([a-z0-9-]{6,})</code>", repl, html)
 
+def abrir_externos_aparte(html):
+    """Enlaces a otros sitios (YouTube, dbeaver.io…) -> pestaña nueva.
+    Los del propio dominio y los que ya traen target se dejan como están."""
+    def repl(mo):
+        a = mo.group(0)
+        if "target=" in a or "angelgarciadatablog.com" in mo.group(1):
+            return a
+        return a[:-1] + ' target="_blank" rel="noopener noreferrer">'
+    return re.sub(r'<a href="(https?://[^"]+)"[^>]*>', repl, html)
+
 def render(txt, slug):
     md.reset()
-    return enlazar_slugs(md.convert(txt), slug)
+    return abrir_externos_aparte(enlazar_slugs(md.convert(txt), slug))
 
 def anclar(t):
     return re.sub(r"[^a-z0-9]+", "-", re.sub("<[^>]+>", "", t).lower()).strip("-")
